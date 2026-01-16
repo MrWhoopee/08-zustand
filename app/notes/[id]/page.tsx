@@ -15,9 +15,10 @@ export async function generateMetadata({
   params,
 }: NoteDetailsPageProps): Promise<Metadata> {
   const { id } = await params;
+  const note = await fetchNoteById(id);
 
-  const title = `Note Details: ${id} | NoteHub`;
-  const description = `View details of note ${id} in NoteHub.`;
+  const title = note.title;
+  const description = note.content;
 
   return {
     title,
